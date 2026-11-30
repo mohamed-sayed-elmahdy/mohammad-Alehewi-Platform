@@ -1,4 +1,10 @@
-import { Building2, MapPin, Medal, Newspaper, PenTool } from "lucide-react";
+import {
+  // Building2,
+  MapPin,
+  Medal,
+  Newspaper,
+  PenTool,
+} from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 
 // Future API candidate: timeline events may be updated as new milestones are added.
@@ -21,11 +27,11 @@ const events = [
     icon: MapPin,
   },
 
-  {
-    year: "2018",
-    key: "publicRelations",
-    icon: Building2,
-  },
+  // {
+  //   year: "2018",
+  //   key: "publicRelations",
+  //   icon: Building2,
+  // },
 
   {
     year: "2025",
@@ -87,7 +93,7 @@ export function AboutTimeline() {
           </div>
         </div>
 
-        <div className="relative mt-11 grid gap-9 md:grid-cols-5 md:gap-6">
+        <div className="relative mt-11 grid gap-9 md:grid-cols-4 md:gap-6">
           <div
             className="
               absolute left-[10%] right-[10%] top-[90px]
