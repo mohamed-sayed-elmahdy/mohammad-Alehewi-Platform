@@ -11,10 +11,10 @@ export const navLinks  = [
     title: "mission",
     href: "/mission",
   },
-  {
-    title: "journeys",
-    href: "/journeys",
-  },
+  // {
+  //   title: "journeys",
+  //   href: "/journeys",
+  // },
   {
     title: "reviews",
     href: "/reviews",

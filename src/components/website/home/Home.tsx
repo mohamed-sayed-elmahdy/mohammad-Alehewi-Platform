@@ -14,7 +14,7 @@ export default function Home() {
       <Hero />
       <FeaturedCategories />
       <FeaturedReviews />
-      <TestimonialsSection />
+      <TestimonialsSection /> 
       {/* <FeaturedStories /> */}
       {/* <LatestArticles /> */}
       {/* <JourneyMap /> */}

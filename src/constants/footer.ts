@@ -38,11 +38,11 @@ export const navigation = [
     icon: HiFlag,
     messageKey: "mission",
   },
-  {
-    href: "/journeys",
-    icon: HiMap,
-    messageKey: "journeys",
-  },
+  // {
+  //   href: "/journeys",
+  //   icon: HiMap,
+  //   messageKey: "journeys",
+  // },
   {
     href: "/reviews",
     icon: HiStar,
