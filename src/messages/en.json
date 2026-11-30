@@ -31,6 +31,13 @@
     "switchToEnglish": "Switch to English",
     "stories": "Stories"
   },
+  "NotFound": {
+    "eyebrow": "404 — Destination unavailable",
+    "title": "We couldn't find this page",
+    "description": "The page you're looking for may not exist or may no longer be available. Head back home to keep discovering experiences and destinations.",
+    "home": "Back to home",
+    "reviews": "Explore reviews"
+  },
   "Home": {
     "metaTitle": "Home",
     "metaDescription": "Discover authentic experiences, reviews, and journeys across Saudi Arabia and beyond with Saudi media professional and Local Guide Mohammad Alehewi",
