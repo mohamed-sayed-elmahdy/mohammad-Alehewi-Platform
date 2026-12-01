@@ -33,7 +33,7 @@ export function AboutHero() {
           />
         </div>
 
-        <div className="z-20 flex min-h-92.5 flex-col items-center justify-center rounded-s-full border-s-4 border-(--color-accent)/85 bg-(--color-background) px-5 pb-8 pt-12 text-center md:py-12 md:pt-16 sm:px-10 lg:px-14">
+        <div className="z-20 flex min-h-92.5 flex-col items-center justify-center rounded-s-full border-s-4 border-(--color-accent)/40 bg-(--color-background) px-5 pb-8 pt-12 text-center md:py-12 md:pt-16 sm:px-10 lg:px-14">
           <p className="text-lg font-bold text-(--color-accent) sm:text-3xl lg:text-5xl">
             {t("eyebrow")}
           </p>
@@ -49,7 +49,7 @@ export function AboutHero() {
           <p className="mt-3 text-sm leading-7 text-(--color-secondary-text) sm:mt-4 sm:text-lg sm:leading-8 lg:text-2xl lg:leading-10">
             {t("description")}
           </p>
-          <div className="mt-6 grid w-full max-w-[500px] grid-cols-2 overflow-hidden rounded-[18px] border border-(--color-accent)/75 sm:mt-7 sm:flex sm:w-fit sm:flex-wrap md:max-w-none md:flex-nowrap">
+          <div className="mt-6 grid w-full max-w-[500px] grid-cols-2 overflow-hidden rounded-[18px] border border-(--color-accent)/40 sm:mt-7 sm:flex sm:w-fit sm:flex-wrap md:max-w-none md:flex-nowrap">
             {methods.map(({ key, icon: Icon }, index) => (
               <div
                 key={key}
@@ -57,9 +57,9 @@ export function AboutHero() {
                   isEnglish ? "md:text-sm lg:text-base" : "md:text-base lg:text-xl"
                 } ${
                   index > 0
-                    ? "border-s border-(--color-accent)/50"
+                    ? "border-s border-(--color-accent)/25"
                     : ""
-                } ${index > 1 ? "border-t border-(--color-accent)/50 sm:border-t-0" : ""}`}
+                } ${index > 1 ? "border-t border-(--color-accent)/25 sm:border-t-0" : ""}`}
               >
                 <Icon aria-hidden="true" className="size-4 shrink-0 text-(--color-accent) sm:size-5 lg:size-6" />
                 {t(key)}

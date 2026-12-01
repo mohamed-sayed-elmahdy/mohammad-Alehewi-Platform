@@ -29,7 +29,7 @@ export function DigitalPresence() {
   const t = useTranslations("About");
 
   return (
-    <section className="rounded-[30px] border border-(--color-accent)/45 bg-(--color-surface)/55 p-5 sm:p-8 lg:p-10">
+    <section className="rounded-[30px] border border-(--color-accent)/30 bg-(--color-surface)/55 p-5 sm:p-8 lg:p-10">
       <h2 className="font-alexandria text-center text-xl font-bold text-(--color-accent) sm:text-2xl lg:text-3xl">
         {t("digitalPresence")}
       </h2>

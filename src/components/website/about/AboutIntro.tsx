@@ -14,16 +14,16 @@ export function AboutIntro() {
   return (
     <section className="relative z-10 mx-auto -mt-3 max-w-[1780px] px-4 sm:px-8 lg:px-10">
       <div
-        className="grid overflow-hidden rounded-[30px] border border-(--color-accent)/80 shadow-2xl lg:grid-cols-[340px_1fr]"
+        className="grid overflow-hidden rounded-[30px] border border-(--color-accent)/35 shadow-2xl lg:grid-cols-[340px_1fr]"
       >
         <aside
           dir={locale}
-          className="m-4 rounded-[24px] border border-(--color-secondary-text)/35 p-4 text-start sm:m-6 sm:p-6"
+          className="m-4 rounded-[24px] border border-(--color-secondary-text)/20 p-4 text-start sm:m-6 sm:p-6"
         >
           {credentials.map(({ title, detail, icon: Icon }) => (
             <div
               key={title}
-              className="flex items-center gap-4 py-4 not-last:border-b not-last:border-(--color-accent)/20 sm:gap-5 sm:py-5"
+              className="flex items-center gap-4 py-4 not-last:border-b not-last:border-(--color-accent)/15 sm:gap-5 sm:py-5"
             >
               <Icon
                 aria-hidden="true"

@@ -49,7 +49,7 @@ export function AboutTimeline() {
       <div
         className="
           overflow-hidden rounded-[30px]
-          border border-(--color-accent)
+          border border-(--color-accent)/35
           
           px-6 py-11
           sm:px-12
@@ -98,7 +98,7 @@ export function AboutTimeline() {
             className="
               absolute left-[10%] right-[10%] top-[90px]
               hidden border-t-2 border-dotted
-              border-(--color-accent)
+              border-(--color-accent)/35
               md:block
             "
           />
@@ -114,7 +114,7 @@ export function AboutTimeline() {
                   mx-auto my-4 flex size-[90px]
                   items-center justify-center
                   rounded-full
-                  border border-(--color-accent)
+                  border border-(--color-accent)/35
                   bg-(--color-background)
                 "
               >

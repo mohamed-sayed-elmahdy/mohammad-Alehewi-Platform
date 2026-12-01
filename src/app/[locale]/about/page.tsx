@@ -4,7 +4,6 @@ import { AboutIntro } from "@/components/website/about/AboutIntro";
 import { AboutTimeline } from "@/components/website/about/AboutTimeline";
 import { GoogleMapsProfile } from "@/components/website/about/GoogleMapsProfile";
 import { ExperienceImpact } from "@/components/website/about/ExperienceImpact";
-import { GlobalJourneys } from "@/components/website/about/GlobalJourneys";
 import { DigitalPresence } from "@/components/website/about/DigitalPresence";
 import { createPageMetadata } from "@/lib/seo";
 import { hasLocale } from "next-intl";
@@ -66,9 +65,9 @@ export default function AboutPage() {
       <div className="mx-auto max-w-[1780px] px-4 pb-7 sm:px-8 lg:px-10">
         <ExperienceImpact />
       </div>
-      <div className="mx-auto grid max-w-[1780px] gap-7 px-4 pb-20 sm:px-8 lg:px-10 lg:grid-cols-2">
+      <div className="mx-auto max-w-5xl px-4 pb-20 sm:px-8 lg:px-10">
         <DigitalPresence />
-        <GlobalJourneys />
+        {/* <GlobalJourneys /> */}
       </div>
     </div>
   );
