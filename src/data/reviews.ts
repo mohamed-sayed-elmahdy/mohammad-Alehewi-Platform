@@ -984,10 +984,57 @@ images: [
 ],
   href: "/reviews/chan",
 },
+{
+id: "masjid-quba",
+title: "مسجد قباء",
+excerpt:
+  "احد اهم الاماكن التي يقصدها زوار المدينة المنورة بعد المسجد النبوي",
+reviewText:
+  "احد اهم الاماكن التي يقصدها زوار المدينة المنورة بعد المسجد النبوي المسجد يضم ساحة كبيرة ومصليات خارجية مغطاة من الشمس ومداخل عديدة ومواقف سيارات ودورات مياه ومحطة عربات لنقل الزوار للمسجد النبوي وشباب سعودي لتوجيه الزوار بلغات مختلفة كما يحيطه مواقع تاريخية من ابار ومزارع وبساتين ومناطق كافيهات ومطاعم يحظى المسجد بمشروع الملك سلمان لتوسعته في اطار رؤية السعودية 2030",
+rating: 5,
+categoryId: "tourist-attractions",
+categoryLabel: "معالم سياحية",
+city: "المدينة المنورة",
+country: "السعودية",
+locationLabel: "المدينة المنورة · السعودية",
+dateLabel: "٢٦ نوفمبر ٢٠٢٦",
+dateISO: "2026-11-26",
+googleMapsUrl: "https://maps.app.goo.gl/N79A4WCPd5YLzM9V7?g_st=iw",
+images: [
+  "/reviews/masjid-quba/cover.jpg",
+  "/reviews/masjid-quba/1.jpg",
+  "/reviews/masjid-quba/2.jpg",
+],
+href: "/reviews/masjid-quba",
+},
+{
+id: "operation-falafel",
+title: "أوبريشن فلافل",
+excerpt: "زيارة مستجدة للافطار بشكل عام تقييم وتجربة مقبولة",
+reviewText:
+  "زيارة مستجدة للافطار الطلب فته باذنجان تحوي اللحم المفروم مع انطباع الحاجة للتحسين وتخفيف كمية الدهن في الطبق لحم بعجين بالجبن ساخنة خفيفة العجينة بنكهة طيبة فلافل سبيشل محتوى واضافات جيدة ونكهة مقبولة صحن فلافل ساخنة يقدم مع الحمص والمخلل والطحينة والطماطم والخيار والخبز الساخن بانطباع ممتاز فطيرة عكاوي جيدة المحتوى والتحضير شكشوكة ممتازة التحضير والكمية والطعم عصير بطيخ بتحضير ممتاز عصير البرتقال طازج التحضير الخدمة سريعة التقديم بهوية المكان الاسعار متوسطة توجد موسيقى منطقة التحضير مرتبة التزام التحضير بالكمام ممتاز المكان مرتب وواسع من الداخل بجلسات مريحة المنيو متنوع بقوائم الافطار والغداء والعشاء بشكل عام تقييم وتجربة مقبولة",
+rating: 4,
+categoryId: "restaurants",
+categoryLabel: "مطاعم",
+city: "جدة",
+country: "السعودية",
+locationLabel: "جدة · السعودية",
+dateLabel: "١ اكتوبر ٢٠٢٦",
+dateISO: "2026-10-01",
+googleMapsUrl: "https://maps.app.goo.gl/sC7L7X3BYE5GEaaK6?g_st=iw",
+images: [
+  "/reviews/operation-falafel/cover.jpg",
+  "/reviews/operation-falafel/1.jpg",
+  "/reviews/operation-falafel/2.jpg",
+  "/reviews/operation-falafel/3.jpg",
+],
+href: "/reviews/operation-falafel",
+},
 ];
 
 const cityNames: Record<string, LocalizedText> = {
   جدة: { ar: "جدة", en: "Jeddah" },
+"المدينة المنورة": { ar: "المدينة المنورة", en: "Madinah" },
   عنيزة: { ar: "عنيزة", en: "Unaizah" },
   الرياض: { ar: "الرياض", en: "Riyadh" },
   الطائف: { ar: "الطائف", en: "Taif" },
@@ -1231,6 +1278,19 @@ const englishReviewContent: Record<string, ReviewEnglishContent> = {
       "A lively restaurant with a wide range of Asian dishes; an average experience overall",
     reviewText:
       "This lively, well-arranged restaurant serves Chinese, Korean, Thai and Singaporean cuisine. The Thai salad was well prepared, with good ingredients and flavor, and the vegetable rice was nicely cooked with sesame oil. The chow chow was excellent. The dynamite-crunch sushi did not suit our taste, the chicken noodles were below expectations and lacked flavor, and the Szechuan beef was tough and needs improvement. The sweet-and-sour chicken was tender with pineapple and vegetables, though it had few chicken pieces. The steamed beef bao was very ordinary, while the spicy house kimchi was acceptable. There is indoor and outdoor seating, stroller access and an electronic games area. The kitchen is not visible, service was pleasant, and prices were above average for the portions and experience. Overall, an average experience",
+  },
+  "masjid-quba": {
+    title: "Masjid Quba",
+    excerpt:
+      "One of the most important places visited by visitors to Madinah after the Prophet's Mosque",
+    reviewText:
+      "One of the most important places visited by visitors to Madinah after the Prophet's Mosque. The mosque has a large courtyard, outdoor prayer areas with shade, multiple entrances, car parks, restrooms and a shuttle station for transporting visitors to the Prophet's Mosque. Saudi youth help guide visitors in different languages. Historic sites, including wells, farms and orchards, as well as cafés and restaurants, surround the mosque. The mosque is included in the King Salman Project for its expansion as part of Saudi Vision 2030",
+  },
+  "operation-falafel": {
+    title: "Operation Falafel",
+    excerpt: "A recent breakfast visit; an acceptable experience overall",
+    reviewText:
+      "On a recent breakfast visit, we ordered eggplant fatta with minced meat; the dish felt greasy and would benefit from less oil. The cheese lahm bi ajeen was hot and light, with pleasant dough flavor. The Special Falafel had good fillings and additions, with an acceptable flavor. The hot falafel plate came with hummus, pickles, tahini, tomatoes, cucumber and hot bread, and was excellent. The Akkawi cheese pastry had good filling and preparation. The shakshuka was excellent in preparation, portion and taste. The watermelon juice was very well prepared, and the orange juice was freshly made. Service was quick, and presentation reflected the restaurant's identity. Prices were moderate. There was music. The preparation area was tidy, and staff followed mask requirements well. The spacious interior had comfortable seating, and the menu offered breakfast, lunch and dinner options. Overall, an acceptable experience",
   },
 };
 
