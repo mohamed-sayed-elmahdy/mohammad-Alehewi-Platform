@@ -6,7 +6,6 @@ import {
     CupSoda,
     Croissant,
     FerrisWheel,
-    Globe2,
     HeartPulse,
     Hotel,
     Landmark,
@@ -28,7 +27,6 @@ import {
 // tourist-attractions, 
 // parks, 
 // malls, 
-// international-destinations.
 
 
 export const categories: Category[] = [
@@ -200,7 +198,7 @@ export const categories: Category[] = [
         href: '/reviews?category=parks',
         img: '/hero-slider-images/parks4.jpg',
         icon: Trees,
-        showInFooter: false,
+        showInFooter: true,
         showInHero: true,
         showInHomeCategories: false,
         showInHomeCards: false,
@@ -219,10 +217,11 @@ export const categories: Category[] = [
         icon: ShoppingBag,
         showInFooter: false,
         showInHero: true,
-        showInHomeCategories: false,
-        showInHomeCards: false,
+        showInHomeCategories: true,
+        showInHomeCards: true,
         featuredCardImage: ""
     },
+/*
     {
         id: 'international-destinations',
         title: { ar: 'وجهات عالمية', en: 'International destinations' },
@@ -240,4 +239,5 @@ export const categories: Category[] = [
         showInHomeCards: true,
         featuredCardImage: "/featuredCards/internationalFeaturedCard.png"
     },
+*/
 ];

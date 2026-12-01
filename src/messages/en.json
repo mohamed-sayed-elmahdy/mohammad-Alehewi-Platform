@@ -45,7 +45,7 @@
     "hero": {
       "titleFirstLine": "Authentic Experiences",
       "titleSecondLine": "Continuous Improvement",
-      "description": "The first digital platform by a Saudi media professional and Google Maps Local Guide, documenting and reviewing experiences and journeys across Saudi Arabia and beyond",
+      "description": "The first digital platform by a Saudi media professional and Google Maps Local Guide, documenting and reviewing experiences and journeys across Saudi Arabia",
       "imageAlt": "Media professional Mohammad Alehewi",
       "exploreExperiences": "Explore experiences",
       "requestVisit": "Request a visit",
@@ -74,6 +74,19 @@
         "eg": "Egypt",
         "tr": "Türkiye",
         "ge": "Georgia"
+      },
+      "saudiFeature": {
+        "eyebrow": "Experiences across the Kingdom",
+        "title": "My journeys in Saudi Arabia",
+        "description": "Documented journeys through the Kingdom's cities and destinations.",
+        "citiesCount": "20+",
+        "citiesLabel": "cities",
+        "featuredCitiesLabel": "Featured destinations",
+        "cityRiyadh": "Riyadh",
+        "cityJeddah": "Jeddah",
+        "cityQassim": "Qassim",
+        "cityMakkah": "Makkah",
+        "flagAlt": "Flag of Saudi Arabia"
       },
       "timeline": {
         "saudi": {

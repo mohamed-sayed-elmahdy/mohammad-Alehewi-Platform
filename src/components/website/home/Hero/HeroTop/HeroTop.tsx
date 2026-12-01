@@ -1,5 +1,6 @@
 import HeroContent from "./HeroContent";
-import HeroCountries from "@/components/website/home/Hero/HeroTop/HeroCountries";
+// import HeroCountries from "@/components/website/home/Hero/HeroTop/HeroCountries";
+import HeroSaudiFeature from "@/components/website/home/Hero/HeroTop/HeroSaudiFeature";
 import HeroImage from "@/components/website/home/Hero/HeroTop/HeroImage";
 
 export default function HeroTop() {
@@ -21,7 +22,8 @@ export default function HeroTop() {
       </div>
 
       <div className="order-3 lg:order-3">
-        <HeroCountries />
+        {/* <HeroCountries /> */}
+        <HeroSaudiFeature />
       </div>
     </div>
   );

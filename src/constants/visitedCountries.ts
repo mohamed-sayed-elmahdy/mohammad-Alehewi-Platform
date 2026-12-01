@@ -1,1 +1,1 @@
-export const reviewCountries = ["السعودية", "مصر", "تركيا", "جورجيا"];
+export const reviewCountries = ["السعودية"];
