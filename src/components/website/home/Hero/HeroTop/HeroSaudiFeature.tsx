@@ -6,10 +6,10 @@ export default function HeroSaudiFeature() {
   const locale = useLocale();
   const t = useTranslations("Home.hero.saudiFeature");
   const featuredCities = [
+    t("cityMakkah"),
     t("cityRiyadh"),
     t("cityJeddah"),
     t("cityQassim"),
-    t("cityMakkah"),
   ];
 
   return (
