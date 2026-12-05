@@ -114,7 +114,7 @@ export default function LoginPage() {
               <div className="my-1">
                 <Button
                   type="button"
-                  className="h-9 w-full rounded-xl bg-white font-semibold text-black shadow-lg shadow-white/[0.08] transition-all hover:bg-neutral-200"
+                  className="h-9 w-full cursor-pointer rounded-xl bg-white font-semibold text-black shadow-lg shadow-white/[0.08] transition-all hover:bg-neutral-200"
                 >
                   تسجيل الدخول
                   <ArrowLeft className="size-4" aria-hidden="true" />
