@@ -318,6 +318,8 @@
         "button": "مشاركة",
         "title": "مشاركة التجربة",
         "description": "اختر المنصة أو انسخ رابط الصفحة",
+        "snapchat": "سناب شات",
+        "snapchatUnavailable": "تعذر تحميل زر سناب شات",
         "whatsapp": "واتساب",
         "x": "X",
         "facebook": "فيسبوك",

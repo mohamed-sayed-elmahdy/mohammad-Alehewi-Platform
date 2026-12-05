@@ -12,10 +12,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { useState, type ComponentType, type MouseEvent } from "react";
 import {
   FaFacebookF,
-  FaTelegram,
   FaWhatsapp,
   FaXTwitter,
 } from "react-icons/fa6";
+import { FaSnapchatGhost, FaTelegramPlane } from "react-icons/fa";
+import Script from "next/script";
 
 type ShareReviewButtonProps = {
   title: string;
@@ -30,8 +31,10 @@ type ShareIcon = ComponentType<{
 type ShareTarget = {
   id: string;
   label: string;
-  href: string;
+  href?: string;
   icon: ShareIcon;
+  iconClassName: string;
+  iconContainerClassName?: string;
 };
 
 function buildAbsoluteUrl(path: string, locale: string) {
@@ -52,6 +55,7 @@ export default function ShareReviewButton({
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [copyFailed, setCopyFailed] = useState(false);
+  const [snapchatUnavailable, setSnapchatUnavailable] = useState(false);
 
   const shareUrl = buildAbsoluteUrl(path, locale);
   const encodedUrl = encodeURIComponent(shareUrl);
@@ -59,28 +63,39 @@ export default function ShareReviewButton({
 
   const targets: ShareTarget[] = [
     {
+      id: "snapchat",
+      label: t("snapchat"),
+      icon: FaSnapchatGhost,
+      iconClassName: "text-black",
+    },
+    {
       id: "whatsapp",
       label: t("whatsapp"),
       href: `https://wa.me/?text=${encodeURIComponent(`${title} ${shareUrl}`)}`,
       icon: FaWhatsapp,
+      iconClassName: "text-[#25D366]",
     },
     {
       id: "x",
       label: t("x"),
       href: `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`,
       icon: FaXTwitter,
+      iconClassName: "text-white",
     },
     {
       id: "facebook",
       label: t("facebook"),
       href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`,
       icon: FaFacebookF,
+      iconClassName: "text-[#1877F2]",
     },
     {
       id: "telegram",
       label: t("telegram"),
       href: `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`,
-      icon: FaTelegram,
+      icon: FaTelegramPlane,
+      iconClassName: "text-white",
+      iconContainerClassName: "border-transparent bg-[#229ED9]",
     },
   ];
 
@@ -150,7 +165,7 @@ export default function ShareReviewButton({
           <button
             type="button"
             onClick={handleTriggerClick}
-            className={`inline-flex min-h-11 items-center gap-2 rounded-md border border-(--color-accent)/45 bg-(--color-surface)/35 px-4 py-2.5 text-sm font-semibold text-(--color-accent) transition hover:border-(--color-accent)/70 hover:bg-(--color-accent)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)`}
+            className={`inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-(--color-accent)/45 bg-(--color-surface)/35 px-4 py-2.5 text-sm font-semibold text-(--color-accent) transition hover:border-(--color-accent)/70 hover:bg-(--color-accent)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)`}
             aria-haspopup="dialog"
             aria-expanded={open}
           />
@@ -160,18 +175,26 @@ export default function ShareReviewButton({
         <span>{t("button")}</span>
       </Dialog.Trigger>
 
-      <Dialog.Portal>
+      <Dialog.Portal keepMounted>
+        {open ? (
+          <Script
+            src="https://sdk.snapkit.com/js/v1/create.js"
+            strategy="afterInteractive"
+            onReady={() => setSnapchatUnavailable(false)}
+            onError={() => setSnapchatUnavailable(true)}
+          />
+        ) : null}
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/65 backdrop-blur-sm transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
         <Dialog.Popup
           dir={locale === "ar" ? "rtl" : "ltr"}
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-h-[calc(100dvh-2rem)] w-auto max-w-md overflow-y-auto rounded-[24px] border border-(--color-accent)/30 bg-(--color-background) p-5 shadow-[0_25px_80px_rgba(0,0,0,0.55)] outline-none transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 sm:inset-x-0 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 sm:p-7"
+          className="fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[calc(100dvh-2rem)] w-auto max-w-md -translate-y-1/2 overflow-y-auto rounded-[24px] border border-(--color-accent)/30 bg-(--color-background) p-4 shadow-[0_25px_80px_rgba(0,0,0,0.55)] outline-none transition-opacity data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 sm:inset-x-0 sm:p-7"
         >
           <Dialog.Close
             render={
               <button
                 type="button"
                 aria-label={t("close")}
-                className="absolute end-4 top-4 rounded-full border border-white/10 p-2 text-(--color-secondary-text) transition hover:border-(--color-accent)/40 hover:text-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+                className="absolute end-4 top-4 cursor-pointer rounded-full border border-white/10 p-2 text-(--color-secondary-text) transition hover:border-(--color-accent)/40 hover:text-(--color-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
               />
             }
           >
@@ -187,31 +210,83 @@ export default function ShareReviewButton({
             </Dialog.Description>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {targets.map(({ id, label, href, icon: Icon }) => (
-              <a
-                key={id}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center gap-2 rounded-2xl border border-(--color-accent)/20 bg-(--color-surface)/40 px-3 py-4 text-center transition hover:-translate-y-0.5 hover:border-(--color-accent)/50 hover:bg-(--color-accent)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
-              >
-                <span className="flex size-11 items-center justify-center rounded-full border border-(--color-accent)/25 bg-(--color-accent)/10 text-(--color-accent)">
-                  <Icon className="size-5" aria-hidden={true} />
-                </span>
-                <span className="text-xs font-semibold text-(--color-text)">
-                  {label}
-                </span>
-              </a>
-            ))}
+          <div className="mt-4 flex flex-nowrap items-stretch gap-1 sm:mt-6 sm:gap-3">
+            {targets.map(
+              ({
+                id,
+                label,
+                href,
+                icon: Icon,
+                iconClassName,
+                iconContainerClassName,
+              }) =>
+                id === "snapchat" ? (
+                <div
+                  key={id}
+                  role="group"
+                  aria-label={label}
+                  className="flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-(--color-accent)/20 bg-(--color-surface)/40 px-0.5 py-1.5 text-center transition hover:border-(--color-accent)/50 hover:bg-(--color-accent)/10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-(--color-accent) min-[600px]:aspect-square min-[600px]:min-h-0 min-[600px]:gap-1 min-[600px]:rounded-2xl min-[600px]:px-1 min-[600px]:py-1"
+                >
+                  <div
+                    className="relative flex size-9 shrink-0 items-center justify-center min-[600px]:size-9"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none flex size-full items-center justify-center rounded-full bg-[#FFFC00] shadow-sm"
+                    >
+                      <Icon
+                        className={`size-5 min-[600px]:size-7 ${iconClassName}`}
+                        aria-hidden={true}
+                      />
+                    </span>
+                    <div
+                      className="snapchat-creative-kit-share absolute inset-0 z-10 [&>button]:!absolute [&>button]:!inset-0 [&>button]:!flex [&>button]:!size-full [&>button]:!cursor-pointer [&>button]:!items-center [&>button]:!justify-center [&>button]:!opacity-0"
+                      data-theme="dark"
+                      data-size="large"
+                      data-text="false"
+                      data-share-url={shareUrl}
+                    />
+                  </div>
+                  <span className="hidden text-[10px] font-semibold leading-none text-(--color-text) min-[360px]:inline sm:text-xs">
+                    {label}
+                  </span>
+                  {snapchatUnavailable ? (
+                    <span className="text-center text-[9px] leading-3 text-red-400 sm:text-[10px] sm:leading-4">
+                      {t("snapchatUnavailable")}
+                    </span>
+                  ) : null}
+                </div>
+              ) : (
+                <a
+                  key={id}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl border border-(--color-accent)/20 bg-(--color-surface)/40 px-0.5 py-1.5 text-center transition hover:-translate-y-0.5 hover:border-(--color-accent)/50 hover:bg-(--color-accent)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) min-[600px]:aspect-square min-[600px]:min-h-0 min-[600px]:gap-1 min-[600px]:rounded-2xl min-[600px]:px-1 min-[600px]:py-1"
+                >
+                  <span
+                    className={`flex size-9 items-center justify-center rounded-full border border-(--color-accent)/25 bg-(--color-accent)/10 min-[600px]:size-9 ${iconContainerClassName ?? ""}`}
+                  >
+                    <Icon
+                      className={`size-5 min-[600px]:size-6 ${iconClassName}`}
+                      aria-hidden={true}
+                    />
+                  </span>
+                  <span className="hidden text-[10px] font-semibold leading-none text-(--color-text) min-[360px]:inline sm:text-xs">
+                    {label}
+                  </span>
+                </a>
+                ),
+            )}
           </div>
 
-          <div className="mt-5 rounded-2xl border border-(--color-accent)/20 bg-(--color-surface)/30 p-3">
-            <p className="mb-2 text-xs font-semibold text-(--color-secondary-text)">
+          <div className="mt-3 rounded-2xl border border-(--color-accent)/20 bg-(--color-surface)/30 p-2 sm:mt-5 sm:p-3">
+            <p className="mb-1.5 text-xs font-semibold text-(--color-secondary-text) sm:mb-2">
               {t("copyLabel")}
             </p>
             <div className="flex items-center gap-2">
-              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-black/25 px-3 py-2.5">
+              <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-white/10 bg-black/25 px-2.5 py-2 sm:px-3 sm:py-2.5">
                 <Link2
                   className="size-4 shrink-0 text-(--color-accent)"
                   aria-hidden="true"
@@ -226,7 +301,7 @@ export default function ShareReviewButton({
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-(--color-accent)/45 bg-(--color-accent)/15 px-3 py-2.5 text-xs font-semibold text-(--color-accent) transition hover:bg-(--color-accent)/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+                className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-xl border border-(--color-accent)/45 bg-(--color-accent)/15 px-2.5 py-2 text-xs font-semibold text-(--color-accent) transition hover:bg-(--color-accent)/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent) sm:px-3 sm:py-2.5"
               >
                 {copied ? (
                   <>

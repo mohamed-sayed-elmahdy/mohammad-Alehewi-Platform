@@ -318,6 +318,8 @@
         "button": "Share",
         "title": "Share experience",
         "description": "Choose a platform or copy the page link",
+        "snapchat": "Snapchat",
+        "snapchatUnavailable": "Could not load Snapchat sharing",
         "whatsapp": "WhatsApp",
         "x": "X",
         "facebook": "Facebook",
