@@ -313,7 +313,21 @@
       "rating": "التقييم",
       "discoverMore": "اكتشف المزيد",
       "relatedReviews": "تقييمات قد تهمك",
-      "allReviews": "كل التقييمات"
+      "allReviews": "كل التقييمات",
+      "share": {
+        "button": "مشاركة",
+        "title": "مشاركة التجربة",
+        "description": "اختر المنصة أو انسخ رابط الصفحة",
+        "whatsapp": "واتساب",
+        "x": "X",
+        "facebook": "فيسبوك",
+        "telegram": "تيليجرام",
+        "copyLabel": "رابط الصفحة",
+        "copy": "نسخ",
+        "copied": "تم النسخ",
+        "copyFailed": "تعذر نسخ الرابط",
+        "close": "إغلاق"
+      }
     },
     "gallery": {
       "label": "صور تجربة {title}",

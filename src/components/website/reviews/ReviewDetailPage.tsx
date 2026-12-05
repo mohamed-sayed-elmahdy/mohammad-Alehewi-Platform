@@ -6,6 +6,7 @@ import { categories } from "@/data/categories";
 import { getReviewDateLabel, getReviewLocationLabel } from "@/lib/review-formatting";
 import ReviewCard from "./ReviewCard";
 import ReviewImageGallery from "./ReviewImageGallery";
+import ShareReviewButton from "./ShareReviewButton";
 
 type ReviewDetailPageProps = {
   review: ReviewItem;
@@ -81,16 +82,22 @@ export default function ReviewDetailPage({
                 <span className="text-sm text-(--color-secondary-text)">{t("outOfFive")}</span>
               </div>
 
-              <a
-                href={googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 flex-wrap items-center gap-2 rounded-md border border-(--color-accent)/35 bg-(--color-surface)/35 px-4 py-2.5 text-sm font-semibold text-(--color-accent) transition hover:border-(--color-accent)/70 hover:bg-(--color-accent)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
-              >
-                <MapPin className="size-4 shrink-0" aria-hidden="true" />
-                <span>{t("viewOnGoogleMaps")}</span>
-                <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
-              </a>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href={googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 flex-wrap items-center gap-2 rounded-md border border-(--color-accent)/35 bg-(--color-surface)/35 px-4 py-2.5 text-sm font-semibold text-(--color-accent) transition hover:border-(--color-accent)/70 hover:bg-(--color-accent)/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-accent)"
+                >
+                  <MapPin className="size-4 shrink-0" aria-hidden="true" />
+                  <span>{t("viewOnGoogleMaps")}</span>
+                  <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
+                </a>
+                <ShareReviewButton
+                  title={title}
+                  path={`/reviews/${review.id}`}
+                />
+              </div>
 
               <Link
                 href="/reviews"

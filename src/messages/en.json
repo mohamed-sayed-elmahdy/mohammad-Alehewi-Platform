@@ -313,7 +313,21 @@
       "rating": "Rating",
       "discoverMore": "Discover more",
       "relatedReviews": "Reviews you may like",
-      "allReviews": "All reviews"
+      "allReviews": "All reviews",
+      "share": {
+        "button": "Share",
+        "title": "Share experience",
+        "description": "Choose a platform or copy the page link",
+        "whatsapp": "WhatsApp",
+        "x": "X",
+        "facebook": "Facebook",
+        "telegram": "Telegram",
+        "copyLabel": "Page link",
+        "copy": "Copy",
+        "copied": "Copied",
+        "copyFailed": "Could not copy the link",
+        "close": "Close"
+      }
     },
     "gallery": {
       "label": "Photos from {title}",
