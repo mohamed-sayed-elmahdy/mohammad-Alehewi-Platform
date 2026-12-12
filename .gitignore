@@ -46,3 +46,6 @@ next-env.d.ts
 
 # project documentation maintained locally
 /docs/
+
+# private backend planning records
+/recorded data/
