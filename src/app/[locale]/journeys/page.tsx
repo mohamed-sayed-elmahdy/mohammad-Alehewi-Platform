@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-// import JourneysHero from "@/components/website/journeys/JourneysHero";
-// import JourneysPageContent from "@/components/website/journeys/JourneysPageContent";
+import JourneysHero from "@/components/website/journeys/JourneysHero";
+import JourneysPageContent from "@/components/website/journeys/JourneysPageContent";
 import { createPageMetadata } from "@/lib/seo";
 
 type JourneysPageProps = {
@@ -25,14 +25,14 @@ export async function generateMetadata({
 }
 
 export default function JourneysPage() {
-  notFound();
+  // notFound();
 
-  /*
+  
   return (
     <div className="overflow-hidden bg-(--color-background) text-(--color-text)">
       <JourneysHero />
       <JourneysPageContent />
     </div>
   );
-  */
+  
 }
