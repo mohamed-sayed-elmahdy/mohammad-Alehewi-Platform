@@ -1,28 +1,5 @@
 import type { Journey, LocalizedText } from "@/types/website";
 
-export const saudiJourneyCities = [
-  "الرياض",
-  "جدة",
-  "مكة",
-  "الطائف",
-  "عنيزة",
-  "بريدة",
-  "أبها",
-  "تبوك",
-  "الخبر",
-] as const;
-
-export const journeySaudiCities = [
-  "الرياض",
-  "جدة",
-  "مكة",
-  "الدمام",
-  "الطائف",
-  "القصيم",
-] as const;
-
-export const internationalJourneyCountries = ["مصر", "تركيا", "جورجيا"] as const;
-
 const placeNames: Record<string, LocalizedText> = {
   الرياض: { ar: "الرياض", en: "Riyadh" },
   جدة: { ar: "جدة", en: "Jeddah" },
@@ -58,7 +35,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/restaurants.jpg",
     href: "/journeys/riyadh-winter",
-    scope: "saudi",
     country: placeNames["السعودية"],
     city: placeNames["الرياض"],
     dateLabel: { ar: "يناير ٢٠٢٥", en: "January 2025" },
@@ -76,7 +52,6 @@ export const journeys: Journey[] = [
     },
     image: "/featuredCards/jeddah-beaches.jpg",
     href: "/journeys/jeddah-coast",
-    scope: "saudi",
     country: placeNames["السعودية"],
     city: placeNames["جدة"],
     dateLabel: { ar: "ديسمبر ٢٠٢٤", en: "December 2024" },
@@ -93,7 +68,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/tourist-attractions.jpg",
     href: "/journeys/makkah-heritage",
-    scope: "saudi",
     country: placeNames["السعودية"],
     city: placeNames["مكة"],
     dateLabel: { ar: "نوفمبر ٢٠٢٤", en: "November 2024" },
@@ -110,7 +84,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/seafood.jpg",
     href: "/journeys/dammam-sea",
-    scope: "saudi",
     country: placeNames["السعودية"],
     city: placeNames["الدمام"],
     dateLabel: { ar: "أكتوبر ٢٠٢٤", en: "October 2024" },
@@ -127,7 +100,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/parks.jpg",
     href: "/journeys/taif-summer",
-    scope: "saudi",
     country: placeNames["السعودية"],
     city: placeNames["الطائف"],
     dateLabel: { ar: "أغسطس ٢٠٢٤", en: "August 2024" },
@@ -145,7 +117,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/sweets-bakeries.jpg",
     href: "/journeys/qassim-taste",
-    scope: "saudi",
     country: placeNames["السعودية"],
     city: placeNames["القصيم"],
     dateLabel: { ar: "يونيو ٢٠٢٤", en: "June 2024" },
@@ -162,7 +133,6 @@ export const journeys: Journey[] = [
     },
     image: "/Gemini_Generated_Image_a8dvvea8dvvea8dv.jfif",
     href: "/journeys/cairo-heritage",
-    scope: "international",
     country: placeNames["مصر"],
     city: placeNames["القاهرة"],
     dateLabel: { ar: "مايو ٢٠٢٤", en: "May 2024" },
@@ -179,7 +149,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/international-destinations3.jpg",
     href: "/journeys/istanbul-streets",
-    scope: "international",
     country: placeNames["تركيا"],
     city: placeNames["إسطنبول"],
     dateLabel: { ar: "أكتوبر ٢٠٢٣", en: "October 2023" },
@@ -196,7 +165,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/international-destinations5.jpg",
     href: "/journeys/trabzon-nature",
-    scope: "international",
     country: placeNames["تركيا"],
     city: placeNames["طرابزون"],
     dateLabel: { ar: "سبتمبر ٢٠٢٣", en: "September 2023" },
@@ -213,7 +181,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/international-destinations6.jpg",
     href: "/journeys/tbilisi-calm",
-    scope: "international",
     country: placeNames["جورجيا"],
     city: placeNames["تبليسي"],
     dateLabel: { ar: "يوليو ٢٠٢٣", en: "July 2023" },
@@ -230,7 +197,6 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/beaches-corniche.jpg",
     href: "/journeys/batumi-shore",
-    scope: "international",
     country: placeNames["جورجيا"],
     city: placeNames["باتومي"],
     dateLabel: { ar: "يونيو ٢٠٢٣", en: "June 2023" },

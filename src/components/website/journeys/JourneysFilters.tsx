@@ -2,17 +2,18 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
+import { localizeJourneyPlace } from "@/data/journeys";
+import { saudiCities } from "@/data/saudi-cities";
 import {
-  internationalJourneyCountries,
-  journeySaudiCities,
-  localizeJourneyPlace,
-} from "@/data/journeys";
-import type { JourneyCityFilter, JourneyScopeFilter } from "@/types/website";
+  visitedCountries,
+  type VisitedCountryFilter,
+} from "@/data/visitedCountries";
+import type { JourneyCityFilter } from "@/types/website";
 
 type JourneysFiltersProps = {
-  scope: JourneyScopeFilter;
+  country: VisitedCountryFilter;
   location: JourneyCityFilter;
-  onScopeChange: (scope: JourneyScopeFilter) => void;
+  onCountryChange: (country: VisitedCountryFilter) => void;
   onLocationChange: (location: JourneyCityFilter) => void;
 };
 
@@ -24,9 +25,9 @@ const chipClass = (isActive: boolean) =>
   }`;
 
 export default function JourneysFilters({
-  scope,
+  country,
   location,
-  onScopeChange,
+  onCountryChange,
   onLocationChange,
 }: JourneysFiltersProps) {
   const locale = useLocale() === "en" ? "en" : "ar";
@@ -35,13 +36,7 @@ export default function JourneysFilters({
   const secondaryFiltersRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 });
   const [isDragging, setIsDragging] = useState(false);
-  const isSaudiScope = scope === "saudi";
-  const locations = isSaudiScope ? journeySaudiCities : internationalJourneyCountries;
-  const locationLabel = isSaudiScope ? t("byCity") : t("byCountry");
-  const scopeLabels = {
-    saudi: t("scopeOptions.saudi"),
-    international: t("scopeOptions.international"),
-  };
+  const isSaudiCountrySelected = country === "السعودية";
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
@@ -78,43 +73,37 @@ export default function JourneysFilters({
       <div
         className="flex flex-wrap justify-center gap-2"
         role="group"
-        aria-label={t("scope")}
+        aria-label={t("byCountry")}
       >
-        {(["saudi", "international"] as const).map((filter) => (
+        {visitedCountries.map((item) => (
           <button
-            key={filter}
+            key={item}
             type="button"
-            aria-pressed={scope === filter}
-            onClick={() => onScopeChange(filter)}
-            className={chipClass(scope === filter)}
+            aria-pressed={country === item}
+            onClick={() => onCountryChange(item)}
+            className={chipClass(country === item)}
           >
-            {scopeLabels[filter]}
+            {item === "all" ? common("all") : localizeJourneyPlace(item, locale)}
           </button>
         ))}
       </div>
 
-      {locations.length > 0 ? (
+      {isSaudiCountrySelected ? (
         <div className="group relative -mx-4 min-w-0 sm:mx-0">
           <div
             ref={secondaryFiltersRef}
-            className={`min-w-0 overflow-x-auto overscroll-x-contain px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-0 ${
-              isSaudiScope
-                ? `select-none ${isDragging ? "cursor-grabbing" : "cursor-grab"}`
-                : ""
+            className={`min-w-0 select-none overflow-x-auto overscroll-x-contain px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:px-0 ${
+              isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
             role="group"
-            aria-label={locationLabel}
-            title={isSaudiScope ? t("dragCities") : undefined}
-            onPointerDown={isSaudiScope ? handlePointerDown : undefined}
-            onPointerMove={isSaudiScope ? handlePointerMove : undefined}
-            onPointerUp={isSaudiScope ? stopDragging : undefined}
-            onPointerCancel={isSaudiScope ? stopDragging : undefined}
+            aria-label={t("byCity")}
+            title={t("dragCities")}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={stopDragging}
+            onPointerCancel={stopDragging}
           >
-            <div
-              className={`flex w-max gap-2 ${
-                isSaudiScope ? "" : "min-w-full justify-center"
-              }`}
-            >
+            <div className="flex w-max gap-2">
               <button
                 type="button"
                 aria-pressed={location === "all"}
@@ -123,7 +112,7 @@ export default function JourneysFilters({
               >
                 {common("all")}
               </button>
-              {locations.map((item) => (
+              {saudiCities.map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -136,18 +125,14 @@ export default function JourneysFilters({
               ))}
             </div>
           </div>
-          {isSaudiScope ? (
-            <>
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-(--color-background) to-transparent opacity-70 transition-opacity group-hover:opacity-100"
-              />
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-(--color-background) to-transparent opacity-70 transition-opacity group-hover:opacity-100"
-              />
-            </>
-          ) : null}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-(--color-background) to-transparent opacity-70 transition-opacity group-hover:opacity-100"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-linear-to-r from-(--color-background) to-transparent opacity-70 transition-opacity group-hover:opacity-100"
+          />
         </div>
       ) : null}
     </div>

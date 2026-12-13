@@ -85,7 +85,6 @@ export interface Journey {
   description: LocalizedText;
   image: string;
   href: string;
-  scope: "saudi" | "international";
   country: LocalizedText;
   city?: LocalizedText;
   dateLabel: LocalizedText;
@@ -96,8 +95,6 @@ export interface Journey {
   /** Retained for the journey map shown on the home page. */
   route: LocalizedText;
 }
-export type JourneyScopeFilter = "saudi" | "international";
-
 export type JourneyCityFilter = string | "all";
 export interface Country {
   id: string;

@@ -1,16 +1,17 @@
-import type { JourneyCityFilter, JourneyScopeFilter } from "@/types/website";
 import { useLocale, useTranslations } from "next-intl";
 import { localizeJourneyPlace } from "@/data/journeys";
+import type { JourneyCityFilter } from "@/types/website";
+import type { VisitedCountryFilter } from "@/data/visitedCountries";
 
 type JourneysMetaRowProps = {
   count: number;
-  scope: JourneyScopeFilter;
+  country: VisitedCountryFilter;
   location: JourneyCityFilter;
 };
 
 export default function JourneysMetaRow({
   count,
-  scope,
+  country,
   location,
 }: JourneysMetaRowProps) {
   const locale = useLocale() === "en" ? "en" : "ar";
@@ -18,7 +19,7 @@ export default function JourneysMetaRow({
   const countLabel = new Intl.NumberFormat(locale === "ar" ? "ar-SA" : "en-US").format(count);
   const locationLabel = location !== "all"
     ? t("inLocation", { location: localizeJourneyPlace(location, locale) })
-    : scope === "saudi"
+    : country === "السعودية"
       ? t("inSaudi")
       : t("worldwide");
 

@@ -8,7 +8,7 @@ import type { Category, ReviewCategoryFilter } from "@/types/website";
 
 type ReviewsFiltersProps = {
   categories: Category[];
-  countries: string[];
+  countries: readonly string[];
   cities: readonly string[];
   selectedCountry: string;
   selectedCity: string;
@@ -118,14 +118,6 @@ export default function ReviewsFilters({
         <h2 className="text-sm font-semibold text-(--color-text)">{t("country")}</h2>
         <FilterRail ariaLabel={t("byCountry")} title={t("dragCountries")}>
           <div className="flex min-w-full w-max justify-center gap-2">
-            <button
-              type="button"
-              aria-pressed={selectedCountry === "all"}
-              onClick={() => onCountryChange("all")}
-              className={chipClass(selectedCountry === "all")}
-            >
-              {common("all")}
-            </button>
             {countries.map((country) => (
               <button
                 key={country}
@@ -134,7 +126,7 @@ export default function ReviewsFilters({
                 onClick={() => onCountryChange(country)}
                 className={chipClass(selectedCountry === country)}
               >
-                {localizePlaceName(country, locale)}
+                {country === "all" ? common("all") : localizePlaceName(country, locale)}
               </button>
             ))}
           </div>

@@ -4,13 +4,13 @@ import { useRouter } from "@/i18n/navigation";
 import { useMemo, useState } from "react";
 import { categories } from "@/data/categories";
 import { reviews } from "@/data/reviews";
-import { saudiJourneyCities } from "@/data/journeys";
+import { saudiCities } from "@/data/saudi-cities";
 import type { ReviewCategoryFilter, ReviewSort } from "@/types/website";
 import ReviewsEmptyState from "./ReviewsEmptyState";
 import ReviewsFilters from "./ReviewsFilters";
 import ReviewsGrid from "./ReviewsGrid";
 import ReviewsMetaRow from "./ReviewsMetaRow";
-import { reviewCountries } from "@/constants/visitedCountries";
+import { visitedCountries } from "@/data/visitedCountries";
 
 
 type ReviewsPageContentProps = {
@@ -90,8 +90,8 @@ export default function ReviewsPageContent({
       <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-10">
         <ReviewsFilters
           categories={categories}
-          countries={reviewCountries}
-          cities={saudiJourneyCities}
+          countries={visitedCountries}
+          cities={saudiCities}
           selectedCountry={selectedCountry}
           selectedCity={selectedCity}
           onCountryChange={handleCountryChange}
