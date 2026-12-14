@@ -26,13 +26,11 @@ export async function generateMetadata({
 
 export default function JourneysPage() {
   notFound();
-
-  
-  return (
-    <div className="overflow-hidden bg-(--color-background) text-(--color-text)">
-      <JourneysHero />
-      <JourneysPageContent />
-    </div>
-  );
+  // return (
+  //   <div className="overflow-hidden bg-(--color-background) text-(--color-text)">
+  //     <JourneysHero />
+  //     <JourneysPageContent />
+  //   </div>
+  // );
   
 }
