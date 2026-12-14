@@ -18,8 +18,8 @@ export default function JourneysPageContent() {
   const filteredJourneys = useMemo(
     () =>
       journeys.filter((journey) => {
-        if (country !== "all" && journey.country.ar !== country) return false;
-        if (location !== "all" && journey.city?.ar !== location) return false;
+        if (country !== "all" && journey.countryId !== country) return false;
+        if (location !== "all" && journey.cityId !== location) return false;
         return true;
       }),
     [country, location],

@@ -3,7 +3,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CalendarDays, MapPin, MapPinned } from "lucide-react";
 import type { Journey } from "@/types/website";
-import { getJourneyLocationLabel } from "@/data/journeys";
+import { getPlaceLocationLabel, getPlaceName } from "@/data/places";
 
 type JourneyCardProps = {
   journey: Journey;
@@ -12,9 +12,9 @@ type JourneyCardProps = {
 export default function JourneyCard({ journey }: JourneyCardProps) {
   const locale = useLocale() === "en" ? "en" : "ar";
   const t = useTranslations("Journeys");
-  const location = getJourneyLocationLabel(journey, locale);
+  const location = getPlaceLocationLabel(journey, locale);
   const title = journey.title[locale];
-  const city = journey.city?.[locale] ?? journey.country[locale];
+  const city = getPlaceName(journey, locale);
   const placesCount = t("placesCount", { count: journey.placesCount });
 
   return (

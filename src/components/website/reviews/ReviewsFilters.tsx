@@ -3,17 +3,23 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { localizePlaceName } from "@/data/reviews";
-import type { Category, ReviewCategoryFilter } from "@/types/website";
+import { getCityName, getCountryName } from "@/data/places";
+import type {
+  Category,
+  CityId,
+  JourneyCityFilter,
+  ReviewCategoryFilter,
+} from "@/types/website";
+import type { VisitedCountryFilter } from "@/data/visitedCountries";
 
 type ReviewsFiltersProps = {
   categories: Category[];
-  countries: readonly string[];
-  cities: readonly string[];
-  selectedCountry: string;
-  selectedCity: string;
-  onCountryChange: (country: string) => void;
-  onCityChange: (city: string) => void;
+  countries: readonly VisitedCountryFilter[];
+  cities: readonly CityId[];
+  selectedCountry: VisitedCountryFilter;
+  selectedCity: JourneyCityFilter;
+  onCountryChange: (country: VisitedCountryFilter) => void;
+  onCityChange: (city: JourneyCityFilter) => void;
   selectedCategory: ReviewCategoryFilter;
   onCategoryChange: (category: ReviewCategoryFilter) => void;
 };
@@ -126,7 +132,7 @@ export default function ReviewsFilters({
                 onClick={() => onCountryChange(country)}
                 className={chipClass(selectedCountry === country)}
               >
-                {country === "all" ? common("all") : localizePlaceName(country, locale)}
+                {country === "all" ? common("all") : getCountryName(country, locale)}
               </button>
             ))}
           </div>
@@ -134,7 +140,7 @@ export default function ReviewsFilters({
       </div>
 
       <AnimatePresence initial={false}>
-        {selectedCountry === "السعودية" ? (
+        {selectedCountry === "saudi" ? (
           <motion.div
             key="saudi-city-filters"
             initial={{ opacity: 0, height: 0, y: -8 }}
@@ -166,7 +172,7 @@ export default function ReviewsFilters({
                       onClick={() => onCityChange(city)}
                       className={chipClass(selectedCity === city)}
                     >
-                      {localizePlaceName(city, locale)}
+                      {getCityName(city, locale)}
                     </button>
                   ))}
                 </div>

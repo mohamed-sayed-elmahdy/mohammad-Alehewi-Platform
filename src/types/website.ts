@@ -16,6 +16,15 @@ export type CategoryId =
 
 export type LocalizedText = Record<"ar" | "en", string>;
 
+export type CountryId = string;
+
+export type CityId = string;
+
+export type PlaceReference = {
+  countryId: CountryId;
+  cityId?: CityId;
+};
+
 export type Category = {
     id: CategoryId;
     title: LocalizedText;
@@ -49,8 +58,8 @@ export type ReviewItem = {
   reviewText?: LocalizedText;
   rating: number;
   categoryId: CategoryId;
-  city: LocalizedText;
-  country: LocalizedText;
+  cityId: CityId;
+  countryId: CountryId;
   dateISO: string;
   images: [string, ...string[]];
   googleMapsUrl?: string;
@@ -85,17 +94,15 @@ export interface Journey {
   description: LocalizedText;
   image: string;
   href: string;
-  country: LocalizedText;
-  city?: LocalizedText;
+  countryId: CountryId;
+  cityId?: CityId;
   dateLabel: LocalizedText;
   placesCount: number;
   featured?: boolean;
-  /** Retained for the journey map shown on the home page. */
   year: string;
-  /** Retained for the journey map shown on the home page. */
-  route: LocalizedText;
 }
-export type JourneyCityFilter = string | "all";
+export type JourneyCityFilter = CityId | "all";
+
 export interface Country {
   id: string;
   name: string;

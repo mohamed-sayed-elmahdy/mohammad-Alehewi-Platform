@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Journey } from "@/types/website";
+import { getPlaceName } from "@/data/places";
 
 type JourneyMarkerProps = {
   journey: Journey;
@@ -18,7 +19,7 @@ export default function JourneyMarker({ journey }: JourneyMarkerProps) {
       <h3 className="text-2xl font-semibold leading-tight text-white">{journey.title[locale]}</h3>
       <p className="text-sm leading-7 text-slate-300">{journey.description[locale]}</p>
       <div className="flex items-center justify-between text-sm text-slate-400">
-        <span>{journey.route[locale]}</span>
+        <span>{getPlaceName(journey, locale)}</span>
         <Link href={journey.href} className="text-[#f3c15c] transition hover:text-white">
           {t("viewMap")}
         </Link>

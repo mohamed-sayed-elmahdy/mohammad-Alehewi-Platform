@@ -4,14 +4,18 @@ import { useRouter } from "@/i18n/navigation";
 import { useMemo, useState } from "react";
 import { categories } from "@/data/categories";
 import { reviews } from "@/data/reviews";
-import { saudiCities } from "@/data/saudi-cities";
-import type { ReviewCategoryFilter, ReviewSort } from "@/types/website";
+import { saudiCityFilterIds } from "@/data/places";
+import type {
+  JourneyCityFilter,
+  ReviewCategoryFilter,
+  ReviewSort,
+} from "@/types/website";
 import ReviewsEmptyState from "./ReviewsEmptyState";
 import ReviewsFilters from "./ReviewsFilters";
 import ReviewsGrid from "./ReviewsGrid";
 import ReviewsMetaRow from "./ReviewsMetaRow";
 import { visitedCountries } from "@/data/visitedCountries";
-
+import type { VisitedCountryFilter } from "@/data/visitedCountries";
 
 type ReviewsPageContentProps = {
   initialCategory: ReviewCategoryFilter;
@@ -21,8 +25,10 @@ export default function ReviewsPageContent({
   initialCategory,
 }: ReviewsPageContentProps) {
   const router = useRouter();
-  const [selectedCountry, setSelectedCountry] = useState("all");
-  const [selectedCity, setSelectedCity] = useState("all");
+  const [selectedCountry, setSelectedCountry] =
+    useState<VisitedCountryFilter>("all");
+  const [selectedCity, setSelectedCity] =
+    useState<JourneyCityFilter>("all");
   const [selectedCategory, setSelectedCategory] =
     useState<ReviewCategoryFilter>(initialCategory);
   const [sort, setSort] = useState<ReviewSort>("newest");
@@ -31,11 +37,11 @@ export default function ReviewsPageContent({
     const locationAndCategoryReviews = reviews.filter((review) => {
       if (
         selectedCountry !== "all" &&
-        review.country.ar !== selectedCountry
+        review.countryId !== selectedCountry
       ) {
         return false;
       }
-      if (selectedCity !== "all" && review.city.ar !== selectedCity) return false;
+      if (selectedCity !== "all" && review.cityId !== selectedCity) return false;
       if (selectedCategory !== "all" && review.categoryId !== selectedCategory) {
         return false;
       }
@@ -60,7 +66,7 @@ export default function ReviewsPageContent({
     });
   }, [selectedCategory, selectedCity, selectedCountry, sort]);
 
-  const handleCountryChange = (country: string) => {
+  const handleCountryChange = (country: VisitedCountryFilter) => {
     setSelectedCountry(country);
     setSelectedCity("all");
   };
@@ -91,7 +97,7 @@ export default function ReviewsPageContent({
         <ReviewsFilters
           categories={categories}
           countries={visitedCountries}
-          cities={saudiCities}
+          cities={saudiCityFilterIds}
           selectedCountry={selectedCountry}
           selectedCity={selectedCity}
           onCountryChange={handleCountryChange}

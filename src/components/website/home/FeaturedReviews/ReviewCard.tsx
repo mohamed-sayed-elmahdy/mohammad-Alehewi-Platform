@@ -15,7 +15,7 @@ export type FeaturedReviewId =
 
 type FeaturedReview = Pick<
   ReviewItem,
-  "dateISO" | "excerpt" | "href" | "id" | "images" | "city" | "country" | "rating" | "title"
+  "dateISO" | "excerpt" | "href" | "id" | "images" | "cityId" | "countryId" | "rating" | "title"
 > & { id: FeaturedReviewId };
 
 type ReviewCardProps = {

@@ -2,8 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { localizeJourneyPlace } from "@/data/journeys";
-import { saudiCities } from "@/data/saudi-cities";
+import { getCityName, getCountryName, saudiCityFilterIds } from "@/data/places";
 import {
   visitedCountries,
   type VisitedCountryFilter,
@@ -36,7 +35,7 @@ export default function JourneysFilters({
   const secondaryFiltersRef = useRef<HTMLDivElement>(null);
   const dragStartRef = useRef({ x: 0, scrollLeft: 0 });
   const [isDragging, setIsDragging] = useState(false);
-  const isSaudiCountrySelected = country === "السعودية";
+  const isSaudiCountrySelected = country === "saudi";
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return;
@@ -83,7 +82,7 @@ export default function JourneysFilters({
             onClick={() => onCountryChange(item)}
             className={chipClass(country === item)}
           >
-            {item === "all" ? common("all") : localizeJourneyPlace(item, locale)}
+            {item === "all" ? common("all") : getCountryName(item, locale)}
           </button>
         ))}
       </div>
@@ -112,7 +111,7 @@ export default function JourneysFilters({
               >
                 {common("all")}
               </button>
-              {saudiCities.map((item) => (
+              {saudiCityFilterIds.map((item) => (
                 <button
                   key={item}
                   type="button"
@@ -120,7 +119,7 @@ export default function JourneysFilters({
                   onClick={() => onLocationChange(item)}
                   className={chipClass(location === item)}
                 >
-                  {localizeJourneyPlace(item, locale)}
+                  {getCityName(item, locale)}
                 </button>
               ))}
             </div>

@@ -1,10 +1,11 @@
 import type { ReviewItem } from "@/types/website";
+import { getPlaceLocationLabel } from "@/data/places";
 
 export function getReviewLocationLabel(
-  review: Pick<ReviewItem, "city" | "country">,
+  review: Pick<ReviewItem, "cityId" | "countryId">,
   locale: "ar" | "en",
 ) {
-  return `${review.city[locale]} · ${review.country[locale]}`;
+  return getPlaceLocationLabel(review, locale);
 }
 
 export function getReviewDateLabel(dateISO: string, locale: "ar" | "en") {

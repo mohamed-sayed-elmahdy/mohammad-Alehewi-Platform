@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { journeys } from "@/data/journeys";
+import { getPlaceName } from "@/data/places";
 import { createPageMetadata } from "@/lib/seo";
 
 type JourneyPageProps = {
@@ -70,7 +71,7 @@ export default async function JourneyPage({ params }: JourneyPageProps) {
           <dl className="grid gap-4 border-t border-(--color-accent)/15 pt-5 sm:grid-cols-2">
             <div>
               <dt className="text-sm text-(--color-secondary-text)">{t("routeLabel")}</dt>
-              <dd className="mt-1 font-medium">{journey.route[language]}</dd>
+              <dd className="mt-1 font-medium">{getPlaceName(journey, language)}</dd>
             </div>
             <div>
               <dt className="text-sm text-(--color-secondary-text)">{t("placesLabel")}</dt>

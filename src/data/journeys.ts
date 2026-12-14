@@ -1,30 +1,10 @@
-import type { Journey, LocalizedText } from "@/types/website";
-
-const placeNames: Record<string, LocalizedText> = {
-  الرياض: { ar: "الرياض", en: "Riyadh" },
-  جدة: { ar: "جدة", en: "Jeddah" },
-  مكة: { ar: "مكة", en: "Makkah" },
-  الدمام: { ar: "الدمام", en: "Dammam" },
-  الطائف: { ar: "الطائف", en: "Taif" },
-  القصيم: { ar: "القصيم", en: "Al Qassim" },
-  القاهرة: { ar: "القاهرة", en: "Cairo" },
-  إسطنبول: { ar: "إسطنبول", en: "Istanbul" },
-  طرابزون: { ar: "طرابزون", en: "Trabzon" },
-  تبليسي: { ar: "تبليسي", en: "Tbilisi" },
-  باتومي: { ar: "باتومي", en: "Batumi" },
-  السعودية: { ar: "السعودية", en: "Saudi Arabia" },
-  مصر: { ar: "مصر", en: "Egypt" },
-  تركيا: { ar: "تركيا", en: "Türkiye" },
-  جورجيا: { ar: "جورجيا", en: "Georgia" },
-};
-
-export function localizeJourneyPlace(name: string, locale: "ar" | "en") {
-  return placeNames[name]?.[locale] ?? name;
-}
+import type { Journey } from "@/types/website";
 
 export const journeys: Journey[] = [
   {
     id: "riyadh-winter",
+    countryId: "saudi",
+    cityId: "riyadh",
     title: {
       ar: "شتاء الرياض بين الذوق والتجربة",
       en: "Riyadh Winter: Taste and Discovery",
@@ -35,16 +15,15 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/restaurants.jpg",
     href: "/journeys/riyadh-winter",
-    country: placeNames["السعودية"],
-    city: placeNames["الرياض"],
     dateLabel: { ar: "يناير ٢٠٢٥", en: "January 2025" },
     placesCount: 14,
     featured: true,
     year: "2025",
-    route: placeNames["الرياض"],
   },
   {
     id: "jeddah-coast",
+    countryId: "saudi",
+    cityId: "jeddah",
     title: { ar: "على كورنيش جدة", en: "Along the Jeddah Corniche" },
     description: {
       ar: "محطات تجمع بين البحر والمطاعم والمقاهي التي تصنع من الواجهة البحرية تجربة متكاملة",
@@ -52,15 +31,14 @@ export const journeys: Journey[] = [
     },
     image: "/featuredCards/jeddah-beaches.jpg",
     href: "/journeys/jeddah-coast",
-    country: placeNames["السعودية"],
-    city: placeNames["جدة"],
     dateLabel: { ar: "ديسمبر ٢٠٢٤", en: "December 2024" },
     placesCount: 11,
     year: "2024",
-    route: placeNames["جدة"],
   },
   {
     id: "makkah-heritage",
+    countryId: "saudi",
+    cityId: "makkah",
     title: { ar: "مكة بذاكرة المكان", en: "Makkah Through Its Sense of Place" },
     description: {
       ar: "تجربة تتتبع التفاصيل الهادئة في الضيافة والأماكن القريبة من قلب مكة",
@@ -68,15 +46,14 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/tourist-attractions.jpg",
     href: "/journeys/makkah-heritage",
-    country: placeNames["السعودية"],
-    city: placeNames["مكة"],
     dateLabel: { ar: "نوفمبر ٢٠٢٤", en: "November 2024" },
     placesCount: 8,
     year: "2024",
-    route: placeNames["مكة"],
   },
   {
     id: "dammam-sea",
+    countryId: "saudi",
+    cityId: "dammam",
     title: { ar: "إيقاع البحر في الدمام", en: "Dammam in the Rhythm of the Sea" },
     description: {
       ar: "يوم موثق بين الجلسات البحرية وتجارب الطعام التي تعكس طاقة المنطقة الشرقية",
@@ -84,15 +61,14 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/seafood.jpg",
     href: "/journeys/dammam-sea",
-    country: placeNames["السعودية"],
-    city: placeNames["الدمام"],
     dateLabel: { ar: "أكتوبر ٢٠٢٤", en: "October 2024" },
     placesCount: 9,
     year: "2024",
-    route: placeNames["الدمام"],
   },
   {
     id: "taif-summer",
+    countryId: "saudi",
+    cityId: "taif",
     title: { ar: "صيف الطائف", en: "Summer in Taif" },
     description: {
       ar: "من المرتفعات إلى المقاهي المحلية، جولة ترصد روح الطائف في موسمها الأجمل",
@@ -100,16 +76,15 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/parks.jpg",
     href: "/journeys/taif-summer",
-    country: placeNames["السعودية"],
-    city: placeNames["الطائف"],
     dateLabel: { ar: "أغسطس ٢٠٢٤", en: "August 2024" },
     placesCount: 10,
     featured: true,
     year: "2024",
-    route: placeNames["الطائف"],
   },
   {
     id: "qassim-taste",
+    countryId: "saudi",
+    cityId: "qassim",
     title: { ar: "القصيم بطعم مختلف", en: "A Different Taste of Al Qassim" },
     description: {
       ar: "وجهات محلية تعكس كرم القصيم وتنوعها، من المخبوزات إلى الجلسات العائلية",
@@ -117,15 +92,14 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/sweets-bakeries.jpg",
     href: "/journeys/qassim-taste",
-    country: placeNames["السعودية"],
-    city: placeNames["القصيم"],
     dateLabel: { ar: "يونيو ٢٠٢٤", en: "June 2024" },
     placesCount: 7,
     year: "2024",
-    route: placeNames["القصيم"],
   },
   {
     id: "cairo-heritage",
+    countryId: "egypt",
+    cityId: "cairo",
     title: { ar: "القاهرة بين الأصالة والنبض", en: "Cairo: Heritage and Heartbeat" },
     description: {
       ar: "رحلة تلتقط طاقة القاهرة في مطاعمها وشوارعها وتفاصيل ضيافتها الثرية",
@@ -133,15 +107,14 @@ export const journeys: Journey[] = [
     },
     image: "/Gemini_Generated_Image_a8dvvea8dvvea8dv.jfif",
     href: "/journeys/cairo-heritage",
-    country: placeNames["مصر"],
-    city: placeNames["القاهرة"],
     dateLabel: { ar: "مايو ٢٠٢٤", en: "May 2024" },
     placesCount: 12,
     year: "2024",
-    route: placeNames["القاهرة"],
   },
   {
     id: "istanbul-streets",
+    countryId: "turkey",
+    cityId: "istanbul",
     title: { ar: "إسطنبول من الشارع إلى المائدة", en: "Istanbul: From the Streets to the Table" },
     description: {
       ar: "رحلة تجمع نكهات المدينة القديمة مع التجارب العصرية التي تستحق التوثيق",
@@ -149,15 +122,14 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/international-destinations3.jpg",
     href: "/journeys/istanbul-streets",
-    country: placeNames["تركيا"],
-    city: placeNames["إسطنبول"],
     dateLabel: { ar: "أكتوبر ٢٠٢٣", en: "October 2023" },
     placesCount: 15,
     year: "2023",
-    route: placeNames["إسطنبول"],
   },
   {
     id: "trabzon-nature",
+    countryId: "turkey",
+    cityId: "trabzon",
     title: { ar: "طرابزون والطبيعة القريبة", en: "Trabzon and Its Nearby Nature" },
     description: {
       ar: "مسار هادئ بين الطبيعة والضيافة المحلية في واحدة من أجمل مدن شمال تركيا",
@@ -165,15 +137,14 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/international-destinations5.jpg",
     href: "/journeys/trabzon-nature",
-    country: placeNames["تركيا"],
-    city: placeNames["طرابزون"],
     dateLabel: { ar: "سبتمبر ٢٠٢٣", en: "September 2023" },
     placesCount: 8,
     year: "2023",
-    route: placeNames["طرابزون"],
   },
   {
     id: "tbilisi-calm",
+    countryId: "georgia",
+    cityId: "tbilisi",
     title: { ar: "تبليسي الهادئة", en: "The Quiet Side of Tbilisi" },
     description: {
       ar: "جولة بين المقاهي الصغيرة والأحياء ذات الطابع الخاص في قلب جورجيا",
@@ -181,15 +152,14 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/international-destinations6.jpg",
     href: "/journeys/tbilisi-calm",
-    country: placeNames["جورجيا"],
-    city: placeNames["تبليسي"],
     dateLabel: { ar: "يوليو ٢٠٢٣", en: "July 2023" },
     placesCount: 9,
     year: "2023",
-    route: placeNames["تبليسي"],
   },
   {
     id: "batumi-shore",
+    countryId: "georgia",
+    cityId: "batumi",
     title: { ar: "باتومي على مهل", en: "Batumi at an Unhurried Pace" },
     description: {
       ar: "تفاصيل بحرية ومطاعم محلية جعلت من باتومي محطة صيفية خفيفة ولا تنسى",
@@ -197,20 +167,8 @@ export const journeys: Journey[] = [
     },
     image: "/hero-slider-images/beaches-corniche.jpg",
     href: "/journeys/batumi-shore",
-    country: placeNames["جورجيا"],
-    city: placeNames["باتومي"],
     dateLabel: { ar: "يونيو ٢٠٢٣", en: "June 2023" },
     placesCount: 6,
     year: "2023",
-    route: placeNames["باتومي"],
   },
 ];
-
-export function getJourneyLocationLabel(
-  journey: Pick<Journey, "city" | "country">,
-  locale: "ar" | "en",
-) {
-  return journey.city
-    ? `${journey.city[locale]} · ${journey.country[locale]}`
-    : journey.country[locale];
-}

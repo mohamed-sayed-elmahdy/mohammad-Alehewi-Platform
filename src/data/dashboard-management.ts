@@ -4,6 +4,7 @@ import { countries, destinations } from "@/data/countries-destinations"
 import { stories } from "@/data/featured-stories"
 import { journeys } from "@/data/journeys"
 import { reviews } from "@/data/reviews"
+import { getCountryName, getPlaceName } from "@/data/places"
 import type {
   DashboardManagementConfig,
   DashboardManagementRecord,
@@ -184,7 +185,7 @@ export const dashboardManagementData: Record<
     category:
       categories.find((category) => category.id === review.categoryId)?.title.ar ??
       review.categoryId,
-    city: review.city.ar,
+    city: getPlaceName(review, "ar"),
     rating: review.rating,
     date: review.dateISO,
     status: "منشور",
@@ -193,8 +194,8 @@ export const dashboardManagementData: Record<
   journeys: journeys.slice(0, 8).map((journey) => ({
     id: journey.id,
     title: journey.title.ar,
-    city: journey.city?.ar ?? journey.route.ar,
-    country: journey.country.ar,
+    city: getPlaceName(journey, "ar"),
+    country: getCountryName(journey.countryId, "ar"),
     placesCount: journey.placesCount,
     date: journey.dateLabel.ar,
     status: "منشور",
