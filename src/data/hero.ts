@@ -1,6 +1,6 @@
 export const heroStats = [
-	{ id: 1, value: '+13K', labelKey: 'contributions' },
-	{ id: 2, value: '+70M', labelKey: 'views' },
+	{ id: 1, value: '+15K', labelKey: 'contributions' },
+	{ id: 2, value: '+75M', labelKey: 'views' },
 	// { id: 3, value: '5+', label: 'دول حول العالم' },
 ] as const;
 

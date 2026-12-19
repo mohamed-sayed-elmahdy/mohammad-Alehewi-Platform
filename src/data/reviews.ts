@@ -1164,4 +1164,31 @@ images: [
 ],
 href: "/reviews/operation-falafel",
 },
+{
+  id: "faces-westfield-jeddah",
+  title: { ar: "Faces Westfield- Jeddah", en: "Faces Westfield Jeddah" },
+  excerpt: {
+    ar: "مول استثنائي وعصري فاخر بإضاءات مريحة يضاف لمولات جدة أراه رقم 1 في جدة حاليا",
+    en: "An exceptional, modern mall with comfortable lighting and a welcome addition to Jeddah's malls; currently, I consider it the best in the city.",
+  },
+  reviewText: {
+    ar: "مول استثنائي وعصري فاخر بإضاءات مريحة يضاف لمولات جدة من طابقين يضم ماركات عالمية وساحات خارجية واستراحات راقية ومواقف فسيحة وعروض وفعاليات حية ونوافير وتغذية بصرية وجنيات خضراء تحاكي جودة الحياة مع وجود خدمات عملاء وحراسات أمنية ودورات مياه ومصاعد متنوعة ومصلى إجمالا أراه رقم 1 في جدة حاليا",
+    en: "An exceptional, modern, upscale mall with comfortable lighting and a welcome addition to Jeddah's malls. It spans two floors and features international brands, outdoor areas, refined seating, ample parking, shows and live events, fountains, visual displays, and green spaces that support a high quality of life. It also offers customer service, security, restrooms, various elevators, and a prayer room. Overall, I consider it the best mall in Jeddah right now.",
+  },
+  rating: 5,
+  categoryId: "malls",
+  cityId: "jeddah",
+  countryId: "saudi",
+  dateISO: "2026-12-18",
+  googleMapsUrl: "https://maps.app.goo.gl/QKGrVuSxqMfvjums5?g_st=iw",
+  images: [
+    "/reviews/faces-westfield-jeddah/cover.jpg",
+    "/reviews/faces-westfield-jeddah/1.jpg",
+    "/reviews/faces-westfield-jeddah/2.jpg",
+    "/reviews/faces-westfield-jeddah/3.jpg",
+  ],
+  href: "/reviews/faces-westfield-jeddah",
+  badge: { ar: "تجربة مميزة", en: "Featured experience" },
+  featured: true,
+},
 ];
